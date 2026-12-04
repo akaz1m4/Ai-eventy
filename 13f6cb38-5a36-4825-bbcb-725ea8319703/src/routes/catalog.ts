@@ -5,7 +5,7 @@ export const categories = ["Catering", entertainment, "Decor", attractions];
 export type Vendor = {
   id: string; name: string; cat: string; detail: string; rating?: number;
   diets: string[]; price: number; unit: string; desc: string; style?: string;
-  tier?: string; source?: string;
+  tier?: string; source?: string; city?: "Kraków";
 };
 
 const menus = {
@@ -58,7 +58,7 @@ export const extraActivities: Vendor[] = activities.map(([name, detail, price, d
 export type Venue = {
   id: string; name: string; location: string; lat?: number; lon?: number;
   source: string; venueType?: string; capacity?: number; price?: number;
-  events?: string[]; tier?: string;
+  events?: string[]; tier?: string; city?: "Kraków";
 };
 const venueEntries = [
   ["Elektrownia Powiśle", "Dobra 42, Warsaw", "https://elektrowniapowisle.com/en/wydarzenia/", 260, 14500, "Historic / industrial"],
@@ -81,7 +81,27 @@ export const extraRestaurants: Vendor[] = [
   { id: "wieniawa-food", name: "U Wieniawy", source: "https://uwieniawy.pl/eventy/", detail: "Polish", style: "Served dinner", price: 165, tier: "Standard", diets: ["GF", "LF"], desc: "Three-course private dinner scenario inspired by classic Polish cooking." },
 ].map(v => ({...v, cat: "Catering", unit: "guest"}));
 
+const krakowEventTypes = ["Corporate Conference", "Gala"];
+export const krakowVenues: Venue[] = [
+  { id: "krakow-0", name: "ICE Kraków Congress Centre", location: "ul. Marii Konopnickiej 17, Kraków", source: "https://icekrakow.pl/en/about-ice-krakow", capacity: 1200, price: 25000, venueType: "Conference / exhibition", events: krakowEventTypes, tier: "Premium", city: "Kraków" },
+  { id: "krakow-1", name: "Fabryczna 13 · CKF_13", location: "ul. Fabryczna 13, Kraków", source: "https://fabryczna13.pl/miejsca/centrum-konferencyjne-ckf_13/", capacity: 420, price: 13000, venueType: "Conference / exhibition", events: krakowEventTypes, tier: "Standard", city: "Kraków" },
+  { id: "krakow-2", name: "Stara Zajezdnia Kraków", location: "ul. Świętego Wawrzyńca 12, Kraków", source: "https://starazajezdniakrakow.pl/", capacity: 400, price: 7500, venueType: "Historic / industrial", events: [...krakowEventTypes,"Wedding","Birthday","Prom / Studniówka"], tier: "Standard", city: "Kraków" },
+  { id: "krakow-3", name: "EXPO Kraków", location: "ul. Galicyjska 9, Kraków", source: "https://expokrakow.com/kontakt", capacity: 1800, price: 29000, venueType: "Conference / exhibition", events: krakowEventTypes, tier: "Premium", city: "Kraków" },
+];
+
+export const krakowRestaurants: Vendor[] = [
+  { id:"krakow-4", name:"Wierzynek", source:"https://mshg.pl/en/our-restaurants/", detail:"Polish", style:"Served dinner", price:210, tier:"Premium", desc:"A seated banquet inspired by the historic Main Square dining rooms." },
+  { id:"krakow-5", name:"Szara Gęś", source:"https://szarages.com/menu/", detail:"Modern European", style:"Served dinner", price:195, tier:"Premium", desc:"A modern Polish tasting dinner for a group in the Old Town." },
+  { id:"krakow-6", name:"Pod Aniołami", source:"https://www.podaniolami.pl/en/contact/", detail:"Polish", style:"Served dinner", price:140, tier:"Standard", desc:"Traditional Polish dishes and a group dinner in vaulted cellars." },
+  { id:"krakow-7", name:"La Campana", source:"https://mshg.pl/en/our-restaurants/", detail:"Italian", style:"Served dinner", price:145, tier:"Standard", desc:"An Italian group dinner on historic Kanonicza Street." },
+].map(v=>({...v, cat:"Catering", unit:"guest", city:"Kraków", diets:[]}));
+
 const knownAddresses: Record<string, string> = {
+  c2: "ul. Szewska 10, Kraków",
+  "krakow-4": "Rynek Główny 16, Kraków",
+  "krakow-5": "Rynek Główny 17, Kraków",
+  "krakow-6": "ul. Grodzka 35, Kraków",
+  "krakow-7": "ul. Kanonicza 7, Kraków",
   c1: "Rynek Starego Miasta 27, Warsaw",
   kieliszki: "Próżna 12, Warsaw",
   "belvedere-food": "Agrykola 1, Warsaw",

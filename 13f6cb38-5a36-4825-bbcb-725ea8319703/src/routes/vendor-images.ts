@@ -15,6 +15,7 @@ export function vendorImage(id: string): string | undefined {
     if(cuisine<3)return "food-"+(cuisine*4+index);
     return "rooms-"+((cuisine-3)*3+index+2);
   }
+  if (family==="krakow") return id;
   if (family==="activity") return "activities-"+a;
   if (family==="decor") return "decor-"+(Number(a)+2);
   if (family==="warsaw") return newVenueImages[Number(a)];
