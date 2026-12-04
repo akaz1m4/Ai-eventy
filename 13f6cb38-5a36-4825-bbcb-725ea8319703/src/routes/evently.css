@@ -42,3 +42,9 @@
 @media (max-width: 760px) {
   .event-setup-grid { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"name name" "type date" "start end" "budget count" "actions actions"; }
 }
+
+.venue-grid .tags .pill { white-space: normal; }
+.venue-map-results { margin-top: 20px; }
+.venue-map-results ul { list-style: none; padding: 0; margin: 0; }
+.venue-map-results li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--border); }
+.venue-map-results small { display: block; margin-top: 2px; color: var(--muted); }
