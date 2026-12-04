@@ -87,14 +87,36 @@ const knownAddresses: Record<string, string> = {
   "belvedere-food": "Agrykola 1, Warsaw",
   "wieniawa-food": "Plac Piłsudskiego 9, Warsaw",
 };
-export function profile(id: string, address?: string) {
-  const seed = Array.from(id).reduce((sum, char) => (Math.imul(sum, 31) + char.charCodeAt(0)) >>> 0, 0);
+const warsawStreets = ["Długa", "Mokotowska", "Puławska", "Marszałkowska", "Saska", "Polna", "Chmielna", "Kopernika", "Nowy Świat", "Grzybowska", "Targowa", "Wolska"];
+
+export function profile(id: string, name: string, address?: string) {
+  const identity = name.normalize("NFD").toLowerCase().replace(/ł/g,"l").replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,55) || "event-partner";
+  const seed = Array.from(identity).reduce((sum, char) => (Math.imul(sum, 31) + char.charCodeAt(0)) >>> 0, 0);
+  const number = String(1000000 + seed % 9000000);
   return {
-    seed, rating: (4.2 + (seed % 8) / 10).toFixed(1),
-    address: address || knownAddresses[id] || "10 Sample Street, Warsaw (demo address)",
-    email: "events." + id.toLowerCase() + "@example.com",
+    rating: (4.2 + (seed % 8) / 10).toFixed(1),
+    address: address || knownAddresses[id] || `ul. ${warsawStreets[seed % warsawStreets.length]} ${5 + seed % 74}, Warszawa`,
+    email: `kontakt@${identity}.example`,
+    phone: `+48 ${[30,40,90][seed % 3]} ${number.slice(0,3)} ${number.slice(3,5)} ${number.slice(5)}`,
   };
 }
+
+export const extraDecor: Vendor[] = [
+  ["Peony & Petal", "Pink wedding florals", 4300, "Pink peony centrepieces and matching floral accents."],
+  ["Ivory Arch Studio", "Draped wedding arch", 2800, "Ivory draping and floral accents on a freestanding arch."],
+  ["Blue Hour Lighting", "Stage lighting décor", 3800, "Blue uplighting and a coordinated wash across the stage."],
+  ["Air & Ribbon", "Balloon installations", 1850, "A pink and blue balloon arch with a photo backdrop."],
+  ["Silver Table Studio", "Metallic dinner settings", 3900, "Silver accents, grey linens and coordinated place settings."],
+  ["Afterlight Garden", "Garden lighting", 2900, "Warm fairy lights over outdoor reception tables."],
+  ["Petal Wall Studio", "Floral backdrop", 3300, "A full-height flower wall for arrivals and portraits."],
+  ["Slate Lounge", "Lounge styling", 4500, "Contemporary grey seating and coordinated low tables."],
+  ["Aisle in Bloom", "Ceremony aisle", 3100, "Low floral arrangements and aisle accents."],
+  ["Frost & Paper", "Menu and escort-card styling", 1400, "Custom frosted acrylic menus and escort cards."],
+].map(([name,detail,price,desc],i) => ({
+  id:"decor-"+i, name:String(name), detail:String(detail), price:Number(price), desc:String(desc),
+  cat:"Decor", unit:"event", diets:[],
+}));
 
 export function recommend(venues: Venue[], vendors: Vendor[], kind: string, count: number, limit: number, price: (vendor: Vendor) => number) {
   const rooms = venues.filter(v => (v.capacity ?? 0) >= count && v.events?.includes(kind) && v.price !== undefined)

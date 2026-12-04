@@ -74,7 +74,7 @@ export function markPaid(e: Expense, count: number, buyer: string, address: stri
   if(openAmount(e,count)<0 || (e.deposit?.amount && !e.deposit.paid)) return e;
   const date=dayInWarsaw();
   const total=expenseCost(e,count);
-  return {...e,paid:total,balance:{...e.balance,paid:date},receipt:{date,amount:total,buyer:buyer.trim()||"Event organizer (demo)",address:address.trim()||"Warsaw, Poland (demo)"}};
+  return {...e,paid:total,balance:{...e.balance,paid:date},receipt:{date,amount:total,buyer:buyer.trim()||"Event organizer",address:address.trim()||"Warsaw, Poland"}};
 }
 
 type PlanProps = {

@@ -3,14 +3,14 @@ import fonts from "pdfmake/build/vfs_fonts";
 import { download, isPaid } from "./event-plan";
 import type { Expense } from "./event-plan";
 
-const disclaimer = "PRO FORMA / DOKUMENT DEMONSTRACYJNY – NIE JEST FAKTURĄ VAT";
+const disclaimer = "PRO FORMA / WZÓR – NIE JEST FAKTURĄ VAT";
 const money = (value: number) => value.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2})+" PLN";
 const blue="#243B67", slate="#475569";
 
 export function createDocument(expense: Expense, count: number, event: string, date: string) {
   const receipt=expense.receipt;
   if(!receipt||!isPaid(expense,count)) return;
-  const number="EV-DEMO-"+receipt.date.replaceAll("-","")+"-"+(expense.calendarKey??expense.id).toUpperCase();
+  const number="EV-PF-"+receipt.date.replaceAll("-","")+"-"+(expense.calendarKey??expense.id).toUpperCase();
   const gross=receipt.amount;
   const net=Math.round(gross/1.23*100)/100;
   const vat=Math.round((gross-net)*100)/100;
@@ -19,9 +19,9 @@ export function createDocument(expense: Expense, count: number, event: string, d
   pdfMake.addVirtualFileSystem(fonts);
   const doc=pdfMake.createPdf({
     pageSize:"A4",pageMargins:[44,45,44,55],
-    info:{title:number,author:"Evently AI",subject:"Demonstration pro forma"},
+    info:{title:number,author:"Evently AI",subject:"Pro forma specimen"},
     defaultStyle:{fontSize:10,color:"#17253D"},
-    footer:{text:"Evently AI  /  Demonstration document  /  No payment requested",alignment:"center",fontSize:9,color:slate,margin:[0,14,0,0]},
+    footer:{text:"Evently AI  /  Specimen  /  No payment requested",alignment:"center",fontSize:9,color:slate,margin:[0,14,0,0]},
     content:[
       {text:"Evently AI",color:blue,fontSize:12,bold:true,margin:[0,0,0,12]},
       {text:"Pro forma",fontSize:32,bold:true,color:blue,margin:[0,0,0,7]},
@@ -29,7 +29,7 @@ export function createDocument(expense: Expense, count: number, event: string, d
       {columns:[{stack:[{text:"DOCUMENT NUMBER",bold:true,fontSize:9,color:slate},number]},
         {stack:[{text:"ISSUED / RECORDED PAID",bold:true,fontSize:9,color:slate},receipt.date]},
         {stack:[{text:"EVENT DATE",bold:true,fontSize:9,color:slate},date||"Not set"]}],columnGap:12,margin:[0,0,0,24]},
-      {columns:[{stack:[{text:"SELLER · FICTIONAL",bold:true,fontSize:9,color:slate},"Evently Demo Services","Warsaw, Poland (demo)","billing@example.com"],width:"*"},
+      {columns:[{stack:[{text:"SELLER · FICTIONAL",bold:true,fontSize:9,color:slate},"Evently Sample Services","Warsaw, Poland","billing@example.com"],width:"*"},
         {stack:[{text:"BUYER",bold:true,fontSize:9,color:slate},receipt.buyer,receipt.address],width:"*"}],columnGap:20,margin:[0,0,0,24]},
       {text:event||"Untitled event",fontSize:16,bold:true,margin:[0,0,0,12]},
       {table:{headerRows:1,widths:["*",38,78,84],body:[
@@ -43,7 +43,7 @@ export function createDocument(expense: Expense, count: number, event: string, d
         {width:238,table:{widths:["*",84],body:[
           ["Simulated net",{text:money(net),alignment:"right"}],
           ["Simulated VAT (23%)",{text:money(vat),alignment:"right"}],
-          [{text:"Demo gross total",bold:true,fillColor:"#EAF1FB"},{text:money(gross),alignment:"right",bold:true,fillColor:"#EAF1FB"}],
+          [{text:"Gross total",bold:true,fillColor:"#EAF1FB"},{text:money(gross),alignment:"right",bold:true,fillColor:"#EAF1FB"}],
           ["Amount due",{text:money(0),alignment:"right"}],
         ]},layout:"lightHorizontalLines"}],columnGap:18},
     ],
